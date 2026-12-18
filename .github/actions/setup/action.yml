@@ -40,4 +40,5 @@ runs:
         enable-cache: true
 
     - name: Install project dependencies
+      shell: bash
       run: uv sync --locked --dev
