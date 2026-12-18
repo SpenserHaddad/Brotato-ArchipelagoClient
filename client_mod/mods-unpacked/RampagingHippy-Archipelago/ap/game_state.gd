@@ -46,7 +46,7 @@ func notify_run_started(character_ids: Array, is_new_run: bool):
 	active_characters = character_ids
 	var character_names = ", ".join(active_characters)
 	if is_in_ap_run():
-		ModLoaderLog.info("\n************************************\n  AP run started with characters; %s\n************************************" % character_names, LOG_NAME)
+		ModLoaderLog.info("AP run started with characters: %s" % character_names, LOG_NAME)
 		emit_signal("run_started", active_characters, is_new_run)
 	else:
 		ModLoaderLog.info("Non-AP run started with characters; %s" % character_names, LOG_NAME)
