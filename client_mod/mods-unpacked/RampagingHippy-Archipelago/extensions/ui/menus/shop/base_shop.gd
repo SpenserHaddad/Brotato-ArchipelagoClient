@@ -1,11 +1,3 @@
-# NOTE: This extension is currently disabled due to an issue when applying it. Mod
-# extensions are applied before global classes like RunData are initialized, and applying
-# the extensions means loading both the extension and base class. Vanilla base_shop tries
-# to infer types from RunData methods, but since RunData is null, it causes a parse error,
-# crashing the game.
-#
-# The equivalent logic has been moved to res://mods-unpacked/RampagingHippy-Archipelago/hooks/hack_shop_setup.gd
-# as a workaround.
 extends "res://ui/menus/shop/base_shop.gd"
 
 const LOG_NAME = "RampagingHippy-Archipelago/ui/menus/shop/base_shop"
@@ -43,7 +35,7 @@ func _ready():
 		_original_go_button_text = go_button.text
 		_original_go_button_tooltip = go_button.hint_tooltip
 
-		_add_ap_go_to_wave_button()
+		_add_ap_go_to_wave_menu()
 		_ap_go_to_wave_menu.connect("skip_to_wave_toggled", self, "_on_skip_to_wave_toggled")
 		_check_wave_caps()
 
@@ -51,7 +43,7 @@ func _ready():
 
 	_original_current_wave = RunData.current_wave
 
-func _add_ap_go_to_wave_button():
+func _add_ap_go_to_wave_menu():
 	var go_button = _get_go_button(0)
 	var parent_node = go_button.get_parent()
 

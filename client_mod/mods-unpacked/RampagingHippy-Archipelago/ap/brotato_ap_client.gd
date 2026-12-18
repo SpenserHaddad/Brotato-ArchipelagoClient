@@ -22,8 +22,6 @@ var ApWinsProgress = load("res://mods-unpacked/RampagingHippy-Archipelago/progre
 var ApSavedRunsProgress = load("res://mods-unpacked/RampagingHippy-Archipelago/progress/saved_runs.gd")
 var ApDeathLinkProgress = load("res://mods-unpacked/RampagingHippy-Archipelago/progress/deathlink.gd")
 var GodotApClientDebugSettings = load("res://mods-unpacked/RampagingHippy-Archipelago/ap/debug.gd")
-var ApShopSetupHook = load("res://mods-unpacked/RampagingHippy-Archipelago/hooks/hack_shop_setup.gd")
-var ApWaveSkipHook = load("res://mods-unpacked/RampagingHippy-Archipelago/hooks/wave_skip.gd")
 
 var game_state
 var debug
@@ -44,9 +42,7 @@ var wins_progress
 var saved_runs_progress
 var deathlink_progress
 
-# Hooks
-var shop_setup_hook
-var wave_skip_hook
+# Hooks (currently unused)
 
 # Holder for all the trackers together so we can perform bulk operations.
 var _progress_trackers: Array
@@ -71,9 +67,6 @@ func _init(websocket_client, config).(websocket_client, config):
 	saved_runs_progress = ApSavedRunsProgress.new(self, game_state)
 	deathlink_progress = ApDeathLinkProgress.new(self, game_state)
 
-	shop_setup_hook = ApShopSetupHook.new()
-	wave_skip_hook = ApWaveSkipHook.new()
-
 	debug = GodotApClientDebugSettings.new()
 
 	_progress_trackers = [
@@ -97,9 +90,9 @@ func _init(websocket_client, config).(websocket_client, config):
 
 func _ready():
 	ModLoaderLog.debug("Brotato AP adapter added to tree", _LOG_NAME)
+	# We removed the two hooks orginally added as they were no longer necessary.
+	# Keeping this plumbing here for the time being in case we want it later.
 	var hooks = [
-		shop_setup_hook,
-		wave_skip_hook
 	]
 	for hook in hooks:
 		add_child(hook)
