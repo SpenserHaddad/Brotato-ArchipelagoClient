@@ -21,3 +21,10 @@ func add_xp(value: int, player_index: int, is_ap_xp: bool = false) -> void:
 	# class also checks if we're connected to a multiworld.
 	if _ap_client.enemy_xp_progress.enable_enemy_xp or is_ap_xp:
 		.add_xp(value, player_index)
+
+func apply_end_run():
+	# Tell our game state tracker that we've left the run via the pause menu -> End Run
+	#
+	# # Call the base function first so it sets run_won
+	.apply_end_run()
+	_ap_client.game_state.notify_run_finished(run_won)
