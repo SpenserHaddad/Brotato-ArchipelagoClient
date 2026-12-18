@@ -41,7 +41,3 @@ runs:
       shell: bash
       working-directory: ./Archipelago
       run: uv run python ModuleUpdate.py --yes
-
-
-
-
