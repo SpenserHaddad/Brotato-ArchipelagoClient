@@ -4,6 +4,9 @@
 # Local tools, aka binaries downloaded as part of dev workflows
 .local_tools/
 
+# Git worktrees
+.worktrees/
+
 # Godot 4+ specific ignores
 .godot/
 
