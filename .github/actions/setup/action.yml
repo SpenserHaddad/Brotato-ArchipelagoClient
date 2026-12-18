@@ -18,7 +18,7 @@ runs:
       with:
         repository: ArchipelagoMW/Archipelago
         path: ./Archipelago
-        ref: "main"
+        ref: "0.6.8"
 
     - name: Symlink Brotato apworld to Archipelago code
       shell: bash
