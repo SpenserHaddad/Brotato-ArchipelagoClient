@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Undo the fix in 0.18.1. This was caused by a change in Brotato that devs reverted after I mentioned it (neat!)
+
 ### Fixed
 
 - Fix an issue where saving and quitting a run, then starting a new run without going to the main
