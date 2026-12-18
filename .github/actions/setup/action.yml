@@ -8,17 +8,27 @@ runs:
       with:
         python-version: "3.12"
 
-    # - name: Checkout own code
-    #   uses: actions/checkout@v5
-    #   with:
-    #     path: ./Brotato-ArchipelagoClient
+    - name: Install uv
+      uses: astral-sh/setup-uv@v10.4.0
+      with:
+        version: "0.13.9"
+        require-checksums: true
+        enable-cache: true
+
+    - name: Install project dependencies
+      shell: bash
+      run: uv sync --locked --dev
+
+    - name: Add pip to venv
+      shell: bash
+      run: uv run python -m ensurepip
 
     - name: Checkout Archipelago
       uses: actions/checkout@v5
       with:
         repository: ArchipelagoMW/Archipelago
         path: ./Archipelago
-        ref: "main"
+        ref: "0.6.8"
 
     - name: Symlink Brotato apworld to Archipelago code
       shell: bash
@@ -30,4 +40,4 @@ runs:
     - name: Setup Archipelago dependencies
       shell: bash
       working-directory: ./Archipelago
-      run: python ModuleUpdate.py --yes
+      run: uv run python ModuleUpdate.py --yes

@@ -49,4 +49,8 @@ ignore = [
 extra-paths = ["../Archipelago"]
 
 [dependency-groups]
-dev = ["ruff>=0.15.0", "ty>=0.0.16"]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.15.0",
+    "ty>=0.0.16",
+]
