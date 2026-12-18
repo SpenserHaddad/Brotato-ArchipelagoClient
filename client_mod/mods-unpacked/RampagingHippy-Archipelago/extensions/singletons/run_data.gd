@@ -28,3 +28,12 @@ func apply_end_run():
 	# # Call the base function first so it sets run_won
 	.apply_end_run()
 	_ap_client.game_state.notify_run_finished(run_won)
+
+func get_next_wave() -> int:
+	# Override to skip to a certain wave if set in the AP shop (ap_go_to_wave_menu)
+	if _ap_client.connected_to_multiworld() and _ap_client.wave_skip_hook.skip_enabled:
+		# We're skipping, clear the flag
+		_ap_client.wave_skip_hook.skip_enabled = false
+		return _ap_client.wave_skip_hook.skip_to_wave
+	else:
+		return .get_next_wave()
