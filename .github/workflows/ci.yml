@@ -14,11 +14,8 @@ jobs:
       - name: Common Setup
         uses: ./.github/actions/setup
 
-      - name: Install Ruff
-        run: pip install ruff
-
       - name: Run ruff format
-        run: ruff --config ./Archipelago/ruff.toml format --diff apworld/brotato tools/
+        run: uv run ruff --config ./Archipelago/ruff.toml format --diff apworld/brotato tools/
 
   ruff-check:
     name: Ruff Check
@@ -30,11 +27,8 @@ jobs:
       - name: Common Setup
         uses: ./.github/actions/setup
 
-      - name: Install Ruff
-        run: pip install ruff
-
       - name: Run ruff check
-        run: ruff --config ./Archipelago/ruff.toml check apworld/brotato
+        run: uv run ruff --config ./Archipelago/ruff.toml check apworld/brotato
 
   pytest:
     name: Unit tests
@@ -46,9 +40,9 @@ jobs:
       - name: Common Setup
         uses: ./.github/actions/setup
 
-      - name: Install pytest + deps
-        run: pip install -r ./Archipelago/ci-requirements.txt
+      - name: Install Archipelago test dependencies
+        run: uv pip install -r ./Archipelago/ci-requirements.txt
 
       - name: Run Archipelago tests
         working-directory: ./Archipelago
-        run: pytest worlds/brotato
+        run: uv run pytest worlds/brotato
