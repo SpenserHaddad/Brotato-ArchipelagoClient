@@ -1,6 +1,6 @@
 [project]
 name = "Brotato-ArchipelagoClient"
-version = "0.18.1"
+version = "0.18.2"
 dependencies = ["ruamel-yaml>=0.18.16"]
 requires-python = ">=3.12"
 
@@ -49,8 +49,4 @@ ignore = [
 extra-paths = ["../Archipelago"]
 
 [dependency-groups]
-dev = [
-    "pytest>=9.2.0",
-    "ruff>=0.15.0",
-    "ty>=0.0.16",
-]
+dev = ["pytest>=9.2.0", "ruff>=0.15.0", "ty>=0.0.16"]
