@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Fix an issue where saving and quitting a run, then starting a new run without going to the main
+  menu, caused the mod to think that any subsequent runs were being played as the character from
+  the first run, and not sending checks for the correct locations as a result.
+
 ## [0.18.1] - 2026-11-08
 
 ### Fixed

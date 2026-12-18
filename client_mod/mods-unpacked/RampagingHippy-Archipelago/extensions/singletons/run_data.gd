@@ -22,6 +22,13 @@ func add_xp(value: int, player_index: int, is_ap_xp: bool = false) -> void:
 	if _ap_client.enemy_xp_progress.enable_enemy_xp or is_ap_xp:
 		.add_xp(value, player_index)
 
+func apply_end_run():
+	# Tell our game state tracker that we've left the run via the pause menu -> End Run
+	#
+	# # Call the base function first so it sets run_won
+	.apply_end_run()
+	_ap_client.game_state.notify_run_finished(run_won)
+
 func get_next_wave() -> int:
 	# Override to skip to a certain wave if set in the AP shop (ap_go_to_wave_menu)
 	if _ap_client.connected_to_multiworld() and _ap_client.wave_skip_hook.skip_enabled:
