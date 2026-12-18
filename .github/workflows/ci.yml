@@ -40,9 +40,6 @@ jobs:
       - name: Common Setup
         uses: ./.github/actions/setup
 
-      - name: Install Archipelago dependencies
-        run: uv run python ./Archipelago/ModuleUpdate.py --yes
-
       - name: Install Archipelago test dependencies
         run: uv pip install -r ./Archipelago/ci-requirements.txt
 
