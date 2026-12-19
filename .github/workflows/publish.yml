@@ -27,13 +27,13 @@ jobs:
       - name: Create .apworld
         working-directory: ./Archipelago
         run: |
-          python ./Launcher.py "Build APWorlds" -- "Brotato"
+          uv run python ./Launcher.py "Build APWorlds" -- "Brotato"
           cp build/apworlds/brotato.apworld ../
 
       - name: Create template yaml
         working-directory: ./Archipelago
         run: |
-          python ./Launcher.py "Generate Template Options" -- --skip_open_folder
+          uv run python ./Launcher.py "Generate Template Options" -- --skip_open_folder
           cp Players/Templates/Brotato.yaml ../
 
       # We do this since we build off source, so the reported AP version is not actually released yet
